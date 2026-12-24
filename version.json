@@ -1,7 +1,8 @@
+
 {
-  "version": "1.0.0",
-  "versionCode": 1,
+  "version": "migracao_agrupada_109",
+  "versionCode": 109,
   "updateAvailable": false,
-  "message": "Launcher actualizado",
+  "message": "Strax Launcher está actualizado.",
   "downloadUrl": ""
 }
