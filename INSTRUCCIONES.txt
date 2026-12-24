@@ -1,0 +1,25 @@
+PARCHE DE ACTUALIZACIONES GITHUB - STRAX LAUNCHER
+
+Este parche conecta el verificador existente del Launcher con:
+https://raw.githubusercontent.com/yolvi3551-stack/strax-launcher-updates/main/version.json
+
+ARCHIVOS A REEMPLAZAR EN EL PROYECTO:
+1. app/src/main/java/com/lurion/launcher/api/Api.java
+2. app/src/main/java/com/lurion/launcher/update/UpdateInfo.java
+3. app/src/main/java/com/lurion/launcher/update/LauncherUpdateChecker.java
+
+IMPORTANTE:
+- Haz una copia de seguridad del proyecto antes de reemplazar.
+- No reemplaces MainActivity ni ApkUpdateActivity: el proyecto ya contiene el flujo para descargar el APK y abrir el instalador de Android.
+- Este parche requiere que el archivo version.json tenga los campos:
+  version (texto), versionCode (número), updateAvailable (booleano), message (texto), downloadUrl (URL HTTPS directa al APK).
+- Para no ofrecer una actualización, usa updateAvailable=false.
+- Para publicar una actualización, sube un APK nuevo como un asset de GitHub Release y configura updateAvailable=true, aumenta versionCode (por ejemplo 110), cambia version y coloca en downloadUrl el enlace directo del asset.
+- La APK nueva debe conservar el mismo applicationId y estar firmada con el mismo certificado que la APK instalada. Si no, Android no podrá actualizarla encima.
+- El APK debe ser una compilación válida y probada. No uses un APK de debug para actualizar una instalación firmada con otra clave.
+- El usuario deberá confirmar la instalación desde Android; no se instala silenciosamente.
+- El repositorio y el archivo version.json son públicos, por lo que el enlace de descarga también debe ser público.
+
+NOTA SOBRE EL PROYECTO:
+La source indica applicationId com.imperio.city.migracao y versionCode 109.
+Antes de publicar, verifica que el APK que tienen los usuarios corresponde a ese package y a la firma correcta.
